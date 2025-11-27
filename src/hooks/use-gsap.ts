@@ -42,13 +42,18 @@ export const useGsapAnimation = (
     useEffect(() => {
         if (!isReady || !elementRef?.current) return;
 
-        // Registrar animación (sin casting - los tipos ya coinciden)
+        // Capturar la referencia actual para el cleanup
+        const currentElement = elementRef.current;
+
+        // Registrar animación
         animationIdRef.current = registerAnimation(elementRef, animationConfig);
 
         // Cleanup
         return () => {
-            if (elementRef?.current) {
-                cleanupAnimation(elementRef);
+            if (currentElement) {
+                // Crear una referencia temporal para el cleanup
+                const cleanupRef = { current: currentElement };
+                cleanupAnimation(cleanupRef);
             }
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -83,8 +88,9 @@ export const useGsapStagger = (
     useEffect(() => {
         if (!isReady || !containerRef?.current) return;
 
-        const container = containerRef.current;
-        const children = Array.from(container.children) as AnimatableElement[];
+        // Capturar referencias actuales para el cleanup
+        const currentContainer = containerRef.current;
+        const children = Array.from(currentContainer.children) as AnimatableElement[];
 
         // Establecer estado inicial
         if (animationConfig.initialState) {
@@ -98,7 +104,7 @@ export const useGsapStagger = (
             ...animationConfig.from,
             stagger: animationConfig.stagger || 0.1,
             scrollTrigger: animationConfig.scrollTrigger ? {
-                trigger: container,
+                trigger: currentContainer,
                 start: 'top 80%',
                 toggleActions: 'play none none reset',
                 ...(typeof animationConfig.scrollTrigger === 'object' ? animationConfig.scrollTrigger : {}),
@@ -132,10 +138,11 @@ export const useGsapScroll = (
     useEffect(() => {
         if (!isReady || !elementRef?.current) return;
 
-        const element = elementRef.current;
+        // Capturar la referencia actual para el cleanup
+        const currentElement = elementRef.current;
 
         const scrollTrigger = ScrollTrigger.create({
-            trigger: element,
+            trigger: currentElement,
             start: 'top 80%',
             end: 'bottom 20%',
             toggleActions: 'play none none reset',

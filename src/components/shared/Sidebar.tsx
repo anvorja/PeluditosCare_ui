@@ -1,6 +1,6 @@
 import { X, Home, Stethoscope, Users, MessageCircle, Phone, Clock, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button.tsx";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
 
 interface SidebarProps {
   isOpen: boolean;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button.tsx";
 
 interface HeaderProps {
   onMenuClick: () => void;

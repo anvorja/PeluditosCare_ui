@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button.tsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -12,10 +12,16 @@ const CTASection = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
+            // Set initial state
+            if (sectionRef.current) {
+                gsap.set(sectionRef.current, { opacity: 1, scale: 1 });
+            }
+
             gsap.from(sectionRef.current, {
                 scrollTrigger: {
                     trigger: sectionRef.current,
                     start: "top 80%",
+                    toggleActions: "play none none reset",
                 },
                 opacity: 0,
                 scale: 0.95,
@@ -36,9 +42,15 @@ const CTASection = () => {
                     ease: "sine.inOut",
                 });
             }
-        });
+        }, sectionRef);
 
-        return () => ctx.revert();
+        return () => {
+            ctx.revert();
+            // Ensure section is visible on cleanup
+            if (sectionRef.current) {
+                gsap.set(sectionRef.current, { clearProps: "all" });
+            }
+        };
     }, []);
 
     return (
@@ -61,7 +73,7 @@ const CTASection = () => {
             <div className="container mx-auto px-4 relative z-10">
                 <div className="max-w-3xl mx-auto text-center">
                     <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-background">
-                        Agenda hoy y dale a tu mascota la{" "}
+                        Agenda hoy, dale a tu mascota la{" "}
                         <span className="text-accent">atención que merece</span>
                     </h2>
 
@@ -81,7 +93,7 @@ const CTASection = () => {
 
                     <div className="mt-12 flex flex-col sm:flex-row gap-8 justify-center text-background/90">
                         <div>
-                            <p className="text-2xl font-bold text-background">+1 234 567 890</p>
+                            <p className="text-2xl font-bold text-background">+57 311 567 8190</p>
                             <p className="text-sm">Llámanos ahora</p>
                         </div>
                         <div>

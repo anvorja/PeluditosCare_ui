@@ -46,21 +46,25 @@ const GsapProvider = ({ children }: GsapProviderProps) => {
 
         setIsReady(true);
 
+        // Capturar las referencias actuales para el cleanup
+        const currentAnimations = animationsRef.current;
+        const currentContexts = contextsRef.current;
+
         // Cleanup al desmontar
         return () => {
             // Limpiar todos los ScrollTriggers
             ScrollTrigger.getAll().forEach(trigger => trigger.kill());
 
-            // Limpiar todos los contextos
-            contextsRef.current.forEach(ctx => ctx.revert());
+            // Limpiar todos los contextos usando las referencias capturadas
+            currentContexts.forEach(ctx => ctx.revert());
 
-            // Limpiar el mapa
-            animationsRef.current.clear();
-            contextsRef.current.clear();
+            // Limpiar el mapa usando las referencias capturadas
+            currentAnimations.clear();
+            currentContexts.clear();
         };
-    }, []);
+    }, []); // Dependencias vacías - solo se ejecuta una vez
 
-    // Refrescar ScrollTrigger cuando cambia el tamaÃ±o de ventana
+    // Refrescar ScrollTrigger cuando cambia el tamaño de ventana
     useEffect(() => {
         const handleResize = () => {
             ScrollTrigger.refresh();

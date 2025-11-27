@@ -42,13 +42,13 @@ export const useGsapAnimation = (
     useEffect(() => {
         if (!isReady || !elementRef?.current) return;
 
-        // Registrar animación
-        animationIdRef.current = registerAnimation(elementRef as MutableRefObject<HTMLElement | null>, animationConfig);
+        // Registrar animación (sin casting - los tipos ya coinciden)
+        animationIdRef.current = registerAnimation(elementRef, animationConfig);
 
         // Cleanup
         return () => {
             if (elementRef?.current) {
-                cleanupAnimation(elementRef as MutableRefObject<HTMLElement | null>);
+                cleanupAnimation(elementRef);
             }
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,7 +74,7 @@ interface StaggerConfig {
  * @param dependencies - Dependencias para re-ejecutar la animación
  */
 export const useGsapStagger = (
-    containerRef: MutableRefObject<HTMLElement | null>,
+    containerRef: MutableRefObject<AnimatableElement | null>,
     animationConfig: StaggerConfig,
     dependencies: DependencyList = []
 ) => {
@@ -84,7 +84,7 @@ export const useGsapStagger = (
         if (!isReady || !containerRef?.current) return;
 
         const container = containerRef.current;
-        const children = Array.from(container.children) as HTMLElement[];
+        const children = Array.from(container.children) as AnimatableElement[];
 
         // Establecer estado inicial
         if (animationConfig.initialState) {

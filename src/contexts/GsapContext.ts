@@ -1,9 +1,7 @@
 // src/contexts/GsapContext.ts
 import { createContext, MutableRefObject } from 'react';
 
-/**
- * Tipo que acepta tanto HTMLElement como SVGElement
- */
+// Tipo que incluye tanto HTMLElement como SVGElement
 type AnimatableElement = HTMLElement | SVGElement;
 
 /**

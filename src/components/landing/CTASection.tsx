@@ -1,57 +1,44 @@
 // src/components/landing/CTASection.tsx
-import { useEffect, useRef } from "react";
+import { useRef, useEffect } from "react";
 import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
+import { useGsapAnimation } from "@/hooks/use-gsap";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CTASection = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
 
+    // Animación de entrada de la sección
+    useGsapAnimation(sectionRef, {
+        initialState: { opacity: 1, scale: 1 },
+        from: {
+            opacity: 0,
+            scale: 0.95,
+            duration: 1,
+            ease: "power3.out",
+        },
+        scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reset",
+        }
+    });
+
+    // Animación de pulsación para el botón (se maneja con useEffect por la variable CSS)
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Set initial state
-            if (sectionRef.current) {
-                gsap.set(sectionRef.current, { opacity: 1, scale: 1 });
-            }
+        if (buttonRef.current) {
+            const computedStyle = getComputedStyle(buttonRef.current);
+            const accentValue = computedStyle.getPropertyValue('--accent').trim();
 
-            gsap.from(sectionRef.current, {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 80%",
-                    toggleActions: "play none none reset",
-                },
-                opacity: 0,
-                scale: 0.95,
-                duration: 1,
-                ease: "power3.out",
+            gsap.to(buttonRef.current, {
+                boxShadow: `0 0 40px hsl(${accentValue} / 0.5)`,
+                duration: 1.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
             });
-
-            if (buttonRef.current) {
-                // Resolver el valor de --accent antes de pasarlo a GSAP
-                const computedStyle = getComputedStyle(buttonRef.current);
-                const accentValue = computedStyle.getPropertyValue('--accent').trim();
-
-                gsap.to(buttonRef.current, {
-                    boxShadow: `0 0 40px hsl(${accentValue} / 0.5)`,
-                    duration: 1.5,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "sine.inOut",
-                });
-            }
-        }, sectionRef);
-
-        return () => {
-            ctx.revert();
-            // Ensure section is visible on cleanup
-            if (sectionRef.current) {
-                gsap.set(sectionRef.current, { clearProps: "all" });
-            }
-        };
+        }
     }, []);
 
     return (

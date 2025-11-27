@@ -1,45 +1,23 @@
 // src/components/landing/ServicesSection.tsx
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Stethoscope, Syringe, Scissors, Activity, Image, AlertCircle } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useGsapStagger } from "@/hooks/use-gsap";
 
 const ServicesSection = () => {
     const cardsRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Set initial state explicitly to ensure visibility
-            if (cardsRef.current) {
-                gsap.set(cardsRef.current.children, { opacity: 1, y: 0 });
-            }
-
-            if (cardsRef.current) {
-                gsap.from(cardsRef.current.children, {
-                    scrollTrigger: {
-                        trigger: cardsRef.current,
-                        start: "top 80%",
-                        toggleActions: "play none none reset",
-                    },
-                    opacity: 0,
-                    y: 60,
-                    stagger: 0.15,
-                    duration: 0.8,
-                    ease: "power3.out",
-                });
-            }
-        }, cardsRef);
-
-        return () => {
-            ctx.revert();
-            // Ensure elements are visible on cleanup
-            if (cardsRef.current) {
-                gsap.set(cardsRef.current.children, { clearProps: "all" });
-            }
-        };
-    }, []);
+    // Animación stagger para las tarjetas de servicios
+    useGsapStagger(cardsRef, {
+        initialState: { opacity: 1, y: 0 },
+        from: {
+            opacity: 0,
+            y: 60,
+            duration: 0.8,
+            ease: "power3.out",
+        },
+        stagger: 0.15,
+        scrollTrigger: true
+    });
 
     const services = [
         {

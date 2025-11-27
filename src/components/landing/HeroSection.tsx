@@ -1,7 +1,8 @@
 // src/components/landing/HeroSection.tsx
-import { useEffect, useRef } from "react";
+import { useRef, useEffect } from "react";
 import { Phone, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
+import { useGsapAnimation } from "@/hooks/use-gsap";
 import gsap from "gsap";
 
 const HeroSection = () => {
@@ -11,79 +12,77 @@ const HeroSection = () => {
     const imageRef = useRef<HTMLDivElement>(null);
     const floatingRef = useRef<HTMLDivElement>(null);
 
+    // Animaciones de entrada
+    useGsapAnimation(titleRef, {
+        initialState: { opacity: 1, y: 0 },
+        from: {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            ease: "power3.out",
+        }
+    });
+
+    useGsapAnimation(subtitleRef, {
+        initialState: { opacity: 1, y: 0 },
+        from: {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            delay: 0.2,
+            ease: "power3.out",
+        }
+    });
+
+    useGsapAnimation(buttonsRef, {
+        initialState: { opacity: 1, y: 0 },
+        from: {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            delay: 0.4,
+            ease: "power3.out",
+        }
+    });
+
+    useGsapAnimation(imageRef, {
+        initialState: { opacity: 1, scale: 1 },
+        from: {
+            opacity: 0,
+            scale: 0.9,
+            duration: 1.2,
+            delay: 0.3,
+            ease: "power3.out",
+        }
+    });
+
+    // Animación de flotación para la imagen
+    useGsapAnimation(imageRef, {
+        to: {
+            y: -15,
+            duration: 2.5,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+        }
+    });
+
+    // Animaciones de las formas flotantes (se manejan con useEffect porque son múltiples elementos)
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Set initial state to ensure visibility
-            gsap.set([titleRef.current, subtitleRef.current, buttonsRef.current, imageRef.current], {
-                opacity: 1,
-                y: 0,
-                scale: 1
-            });
-
-            gsap.from(titleRef.current, {
-                opacity: 0,
-                y: 50,
-                duration: 1,
-                ease: "power3.out",
-            });
-
-            gsap.from(subtitleRef.current, {
-                opacity: 0,
-                y: 30,
-                duration: 1,
-                delay: 0.2,
-                ease: "power3.out",
-            });
-
-            gsap.from(buttonsRef.current, {
-                opacity: 0,
-                y: 30,
-                duration: 1,
-                delay: 0.4,
-                ease: "power3.out",
-            });
-
-            gsap.from(imageRef.current, {
-                opacity: 0,
-                scale: 0.9,
-                duration: 1.2,
-                delay: 0.3,
-                ease: "power3.out",
-            });
-
-            // Floating animation
-            gsap.to(imageRef.current, {
-                y: -15,
-                duration: 2.5,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut",
-            });
-
-            // Floating shapes
-            if (floatingRef.current) {
-                const shapes = floatingRef.current.children;
-                Array.from(shapes).forEach((shape, i) => {
-                    gsap.to(shape, {
-                        y: -20 - i * 5,
-                        x: Math.sin(i) * 10,
-                        duration: 2 + i * 0.5,
-                        repeat: -1,
-                        yoyo: true,
-                        ease: "sine.inOut",
-                        delay: i * 0.2,
-                    });
+        if (floatingRef.current) {
+            const shapes = floatingRef.current.children;
+            Array.from(shapes).forEach((shape, i) => {
+                gsap.to(shape, {
+                    y: -20 - i * 5,
+                    x: Math.sin(i) * 10,
+                    duration: 2 + i * 0.5,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    delay: i * 0.2,
                 });
-            }
-        });
-
-        return () => {
-            ctx.revert();
-            // Ensure elements are visible on cleanup
-            gsap.set([titleRef.current, subtitleRef.current, buttonsRef.current, imageRef.current], {
-                clearProps: "all"
             });
-        };
+        }
     }, []);
 
     return (

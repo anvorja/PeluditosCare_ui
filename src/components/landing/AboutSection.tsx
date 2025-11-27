@@ -1,68 +1,41 @@
 // src/components/landing/AboutSection.tsx
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Award, Clock, Shield } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useGsapAnimation, useGsapStagger } from "@/hooks/use-gsap";
 
 const AboutSection = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const imageRef = useRef<HTMLDivElement>(null);
     const cardsRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Set initial state explicitly
-            if (imageRef.current) {
-                gsap.set(imageRef.current, { opacity: 1, x: 0 });
-            }
+    // Animación de la imagen
+    useGsapAnimation(imageRef, {
+        initialState: { opacity: 1, x: 0 },
+        from: {
+            opacity: 0,
+            x: -100,
+            duration: 1,
+            ease: "power3.out",
+        },
+        scrollTrigger: {
+            trigger: imageRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reset",
+        }
+    });
 
-            if (cardsRef.current) {
-                gsap.set(cardsRef.current.children, { opacity: 1, y: 0 });
-            }
-
-            // Image reveal animation
-            gsap.from(imageRef.current, {
-                scrollTrigger: {
-                    trigger: imageRef.current,
-                    start: "top 80%",
-                    toggleActions: "play none none reset",
-                },
-                opacity: 0,
-                x: -100,
-                duration: 1,
-                ease: "power3.out",
-            });
-
-            // Cards stagger animation
-            if (cardsRef.current) {
-                gsap.from(cardsRef.current.children, {
-                    scrollTrigger: {
-                        trigger: cardsRef.current,
-                        start: "top 80%",
-                        toggleActions: "play none none reset",
-                    },
-                    opacity: 0,
-                    y: 50,
-                    stagger: 0.2,
-                    duration: 0.8,
-                    ease: "power3.out",
-                });
-            }
-        }, sectionRef);
-
-        return () => {
-            ctx.revert();
-            // Ensure elements are visible on cleanup
-            if (imageRef.current) {
-                gsap.set(imageRef.current, { clearProps: "all" });
-            }
-            if (cardsRef.current) {
-                gsap.set(cardsRef.current.children, { clearProps: "all" });
-            }
-        };
-    }, []);
+    // Animación stagger para las tarjetas
+    useGsapStagger(cardsRef, {
+        initialState: { opacity: 1, y: 0 },
+        from: {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            ease: "power3.out",
+        },
+        stagger: 0.2,
+        scrollTrigger: true
+    });
 
     const features = [
         {

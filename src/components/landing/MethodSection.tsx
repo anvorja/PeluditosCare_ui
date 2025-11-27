@@ -1,71 +1,47 @@
 // src/components/landing/MethodSection.tsx
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Calendar, FileText, Search, Heart, CheckCircle } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useGsapStagger, useGsapAnimation } from "@/hooks/use-gsap";
 
 const MethodSection = () => {
     const timelineRef = useRef<HTMLDivElement>(null);
     const lineRef = useRef<SVGPathElement>(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Set initial state explicitly
-            if (timelineRef.current) {
-                gsap.set(timelineRef.current.children, { opacity: 1, y: 0, rotateY: 0 });
-            }
+    // Animación stagger para los pasos
+    useGsapStagger(timelineRef, {
+        initialState: { opacity: 1, y: 0, rotateY: 0 },
+        from: {
+            opacity: 0,
+            y: 50,
+            rotateY: 15,
+            duration: 0.8,
+            ease: "power3.out",
+        },
+        stagger: 0.2,
+        scrollTrigger: {
+            trigger: timelineRef.current,
+            start: "top 70%",
+            toggleActions: "play none none reset",
+        }
+    });
 
-            if (lineRef.current) {
-                gsap.set(lineRef.current, { strokeDashoffset: 0 });
+    // Animación de la línea conectora
+    useGsapAnimation(lineRef, {
+        initialState: { strokeDashoffset: 0 },
+        fromTo: [
+            { strokeDashoffset: 1000 },
+            {
+                strokeDashoffset: 0,
+                duration: 2,
+                ease: "power2.inOut",
             }
-
-            if (timelineRef.current) {
-                gsap.from(timelineRef.current.children, {
-                    scrollTrigger: {
-                        trigger: timelineRef.current,
-                        start: "top 70%",
-                        toggleActions: "play none none reset",
-                    },
-                    opacity: 0,
-                    y: 50,
-                    rotateY: 15,
-                    stagger: 0.2,
-                    duration: 0.8,
-                    ease: "power3.out",
-                });
-            }
-
-            if (lineRef.current) {
-                gsap.fromTo(
-                    lineRef.current,
-                    { strokeDashoffset: 1000 },
-                    {
-                        scrollTrigger: {
-                            trigger: lineRef.current,
-                            start: "top 70%",
-                            toggleActions: "play none none reset",
-                        },
-                        strokeDashoffset: 0,
-                        duration: 2,
-                        ease: "power2.inOut",
-                    }
-                );
-            }
-        }, timelineRef);
-
-        return () => {
-            ctx.revert();
-            // Ensure elements are visible on cleanup
-            if (timelineRef.current) {
-                gsap.set(timelineRef.current.children, { clearProps: "all" });
-            }
-            if (lineRef.current) {
-                gsap.set(lineRef.current, { clearProps: "all" });
-            }
-        };
-    }, []);
+        ],
+        scrollTrigger: {
+            trigger: lineRef.current,
+            start: "top 70%",
+            toggleActions: "play none none reset",
+        }
+    });
 
     const steps = [
         {

@@ -1,12 +1,9 @@
 // src/components/landing/TestimonialsSection.tsx
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const TestimonialsSection = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -36,22 +33,21 @@ const TestimonialsSection = () => {
         },
     ];
 
+    // Animación al cambiar de testimonio
     useEffect(() => {
-        if (cardRef.current) {
-            // Set initial state
-            gsap.set(cardRef.current, { opacity: 1, scale: 1 });
+        const card = cardRef.current;
+        if (!card) return;
 
-            gsap.fromTo(
-                cardRef.current,
-                { opacity: 0, scale: 0.9 },
-                { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }
-            );
-        }
+        gsap.set(card, { opacity: 1, scale: 1 });
+
+        gsap.fromTo(
+            card,
+            { opacity: 0, scale: 0.9 },
+            { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }
+        );
 
         return () => {
-            if (cardRef.current) {
-                gsap.set(cardRef.current, { clearProps: "all" });
-            }
+            gsap.set(card, { clearProps: "all" });
         };
     }, [currentIndex]);
 
@@ -74,7 +70,7 @@ const TestimonialsSection = () => {
                         <span className="text-gradient-premium">nuestros clientes</span>
                     </h2>
                     <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Miles de familias confÃ­an en nosotros para el cuidado de sus mascotas
+                        Miles de familias confían en nosotros para el cuidado de sus mascotas
                     </p>
                 </div>
 

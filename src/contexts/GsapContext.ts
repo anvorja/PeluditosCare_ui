@@ -2,6 +2,11 @@
 import { createContext, MutableRefObject } from 'react';
 
 /**
+ * Tipo que acepta tanto HTMLElement como SVGElement
+ */
+type AnimatableElement = HTMLElement | SVGElement;
+
+/**
  * Configuración de animación para GSAP
  */
 export interface GsapAnimationConfig {
@@ -18,10 +23,10 @@ export interface GsapAnimationConfig {
  */
 export interface GsapContextType {
     registerAnimation: (
-        elementRef: MutableRefObject<HTMLElement | null>,
+        elementRef: MutableRefObject<AnimatableElement | null>,
         animationConfig: GsapAnimationConfig
     ) => string | null;
-    cleanupAnimation: (elementRef: MutableRefObject<HTMLElement | null>) => void;
+    cleanupAnimation: (elementRef: MutableRefObject<AnimatableElement | null>) => void;
     refreshScrollTrigger: () => void;
     pauseAllAnimations: () => void;
     resumeAllAnimations: () => void;

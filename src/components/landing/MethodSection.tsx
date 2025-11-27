@@ -25,7 +25,7 @@ const MethodSection = () => {
         }
     });
 
-    // Animación de la línea conectora
+    // Animación de la línea conectora (ahora funciona con SVG)
     useGsapAnimation(lineRef, {
         initialState: { strokeDashoffset: 0 },
         fromTo: [

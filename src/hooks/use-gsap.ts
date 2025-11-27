@@ -7,6 +7,11 @@ import { GsapContext, GsapAnimationConfig } from '@/contexts/GsapContext';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
+ * Tipo que acepta tanto HTMLElement como SVGElement
+ */
+type AnimatableElement = HTMLElement | SVGElement;
+
+/**
  * Hook personalizado para usar GSAP
  * Proporciona acceso limpio al contexto de animaciones
  */
@@ -22,12 +27,12 @@ export const useGsap = () => {
 
 /**
  * Hook para animaciones simples con cleanup automático
- * @param elementRef - Referencia al elemento a animar
+ * @param elementRef - Referencia al elemento a animar (HTML o SVG)
  * @param animationConfig - Configuración de la animación
  * @param dependencies - Dependencias para re-ejecutar la animación
  */
 export const useGsapAnimation = (
-    elementRef: MutableRefObject<HTMLElement | null>,
+    elementRef: MutableRefObject<AnimatableElement | null>,
     animationConfig: GsapAnimationConfig,
     dependencies: DependencyList = []
 ) => {
@@ -38,12 +43,12 @@ export const useGsapAnimation = (
         if (!isReady || !elementRef?.current) return;
 
         // Registrar animación
-        animationIdRef.current = registerAnimation(elementRef, animationConfig);
+        animationIdRef.current = registerAnimation(elementRef as MutableRefObject<HTMLElement | null>, animationConfig);
 
         // Cleanup
         return () => {
             if (elementRef?.current) {
-                cleanupAnimation(elementRef);
+                cleanupAnimation(elementRef as MutableRefObject<HTMLElement | null>);
             }
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -113,12 +118,12 @@ export const useGsapStagger = (
 
 /**
  * Hook para animaciones de scroll más avanzadas
- * @param elementRef - Referencia al elemento
+ * @param elementRef - Referencia al elemento (HTML o SVG)
  * @param scrollConfig - Configuración del ScrollTrigger
  * @param dependencies - Dependencias
  */
 export const useGsapScroll = (
-    elementRef: MutableRefObject<HTMLElement | null>,
+    elementRef: MutableRefObject<AnimatableElement | null>,
     scrollConfig: ScrollTrigger.Vars,
     dependencies: DependencyList = []
 ) => {

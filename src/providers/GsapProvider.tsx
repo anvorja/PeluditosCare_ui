@@ -7,8 +7,13 @@ import { GsapContext, GsapAnimationConfig } from '@/contexts/GsapContext';
 // Registrar plugin
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Tipo que acepta tanto HTMLElement como SVGElement
+ */
+type AnimatableElement = HTMLElement | SVGElement;
+
 interface AnimationData {
-    element: HTMLElement;
+    element: AnimatableElement;
     config: GsapAnimationConfig;
     ctx: gsap.Context;
 }
@@ -55,7 +60,7 @@ const GsapProvider = ({ children }: GsapProviderProps) => {
         };
     }, []);
 
-    // Refrescar ScrollTrigger cuando cambia el tamaño de ventana
+    // Refrescar ScrollTrigger cuando cambia el tamaÃ±o de ventana
     useEffect(() => {
         const handleResize = () => {
             ScrollTrigger.refresh();
@@ -69,7 +74,7 @@ const GsapProvider = ({ children }: GsapProviderProps) => {
      * Registrar una animación para un elemento
      */
     const registerAnimation = useCallback((
-        elementRef: MutableRefObject<HTMLElement | null>,
+        elementRef: MutableRefObject<AnimatableElement | null>,
         animationConfig: GsapAnimationConfig
     ): string | null => {
         if (!elementRef?.current || !isReady) return null;
@@ -149,7 +154,7 @@ const GsapProvider = ({ children }: GsapProviderProps) => {
     /**
      * Limpiar animaciones de un elemento
      */
-    const cleanupAnimation = useCallback((elementRef: MutableRefObject<HTMLElement | null>) => {
+    const cleanupAnimation = useCallback((elementRef: MutableRefObject<AnimatableElement | null>) => {
         if (!elementRef?.current) return;
 
         const element = elementRef.current;

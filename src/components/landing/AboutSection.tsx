@@ -1,3 +1,4 @@
+// src/components/landing/AboutSection.tsx
 import { useEffect, useRef } from "react";
 import { Award, Clock, Shield } from "lucide-react";
 import gsap from "gsap";

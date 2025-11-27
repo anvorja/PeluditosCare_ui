@@ -1,3 +1,4 @@
+// src/pages/Landing.tsx
 import { useState } from "react";
 import Header from "@/components/shared/Header.tsx";
 import Sidebar from "@/components/shared/Sidebar.tsx";

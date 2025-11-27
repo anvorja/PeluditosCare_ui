@@ -1,3 +1,4 @@
+// src/components/landing/HeroSection.tsx
 import { useEffect, useRef } from "react";
 import { Phone, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";

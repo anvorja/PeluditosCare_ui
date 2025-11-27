@@ -1,3 +1,4 @@
+// src/components/landing/TestimonialsSection.tsx
 import { useEffect, useRef, useState } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";

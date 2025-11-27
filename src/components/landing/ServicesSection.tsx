@@ -1,3 +1,4 @@
+// src/components/landing/ServicesSection.tsx
 import { useEffect, useRef } from "react";
 import { Stethoscope, Syringe, Scissors, Activity, Image, AlertCircle } from "lucide-react";
 import gsap from "gsap";

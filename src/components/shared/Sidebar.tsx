@@ -1,3 +1,4 @@
+// src/components/shared/Sidebar.tsx
 import { X, Home, Stethoscope, Users, MessageCircle, Phone, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";

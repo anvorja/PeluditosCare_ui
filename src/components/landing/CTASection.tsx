@@ -1,3 +1,4 @@
+// src/components/landing/CTASection.tsx
 import { useEffect, useRef } from "react";
 import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";

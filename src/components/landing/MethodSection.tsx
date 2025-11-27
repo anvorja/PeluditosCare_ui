@@ -1,3 +1,4 @@
+// src/components/landing/MethodSection.tsx
 import { useEffect, useRef } from "react";
 import { Calendar, FileText, Search, Heart, CheckCircle } from "lucide-react";
 import gsap from "gsap";
